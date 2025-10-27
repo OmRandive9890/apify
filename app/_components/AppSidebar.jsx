@@ -10,6 +10,7 @@ import {
   SidebarMenuItem,
   SidebarMenuButton,
   SidebarMenuSub,
+  useSidebar,
 } from "@/components/ui/sidebar";
 import {
   User,
@@ -33,9 +34,10 @@ import {
 
 const AppSidebar = () => {
   const [devOpen, setDevOpen] = React.useState(true);
+  const { open } = useSidebar();
 
   return (
-    <aside className="w-64 bg-white border-r h-screen flex flex-col">
+    <aside className={`w-64 bg-white border-r h-screen flex flex-col transition-transform duration-300 ${open ? 'translate-x-0' : '-translate-x-full'}`}>
       <div className="px-4 py-3 border-b">
         <div className="flex items-center gap-3">
           <div className="h-8 w-8 rounded-full bg-gray-200 flex items-center justify-center">
